@@ -11,6 +11,10 @@ async function init() {
     button.className = 'stop';
     button.disabled = false;
     status.textContent = 'Recording. Keep captions (CC) on for the transcript.';
+    const { session } = await chrome.storage.local.get('session');
+    if (session?.micUnknown) {
+      status.textContent = "Recording, but Meet's mute button can't be read, so your mic is NOT being recorded.";
+    }
     button.onclick = async () => {
       button.disabled = true;
       status.textContent = 'Saving to Downloads…';
