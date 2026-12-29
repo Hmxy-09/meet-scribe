@@ -52,11 +52,31 @@
     });
   }
 
+  // Meet marks its microphone button with data-is-muted. Ctrl/Cmd+D is its shortcut in every language.
+  function micMuted() {
+    const buttons = [...document.querySelectorAll('[data-is-muted]')];
+    const mic = buttons.find((b) => /microphone|\+\s*d\)/i.test(b.getAttribute('aria-label') || ''));
+    return mic ? mic.getAttribute('data-is-muted') === 'true' : null;
+  }
+
+  // If the button cannot be read, leave the mic out: better than recording something private.
+  function syncMic() {
+    const muted = micMuted();
+    session.micUnknown = muted === null;
+    chrome.runtime.sendMessage({ to: 'offscreen', type: 'mic', muted: muted !== false }).catch(() => {});
+    return muted !== false;
+  }
+
+  // React to the mute button at once, without waiting for the next tick.
+  new MutationObserver(() => timer && syncMic())
+    .observe(document.body, { subtree: true, attributes: true, attributeFilter: ['data-is-muted'] });
+
   const save = () => chrome.storage.local.set({ session });
 
   function tick() {
     readParticipants();
     readCaptions();
+    syncMic();
     save();
   }
 
@@ -67,7 +87,7 @@
       blocks = new WeakMap();
       tick();
       timer = setInterval(tick, 700);
-      reply({ ok: true });
+      reply({ ok: true, muted: syncMic() });
     } else if (message.type === 'scribe-stop') {
       clearInterval(timer);
       timer = null;
