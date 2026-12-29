@@ -1,4 +1,26 @@
-this is a tool for meets
+# Meet Scribe
 
+A Chrome extension for Google Meet. It records the meeting tab (with your voice and everyone else's), lists who joined, and saves a transcript. Nothing is uploaded anywhere.
 
-this was written by bob
+## Install
+1. Click **Code > Download ZIP** above and unzip it.
+2. Open `chrome://extensions` in Chrome.
+3. Turn on **Developer mode** (top right).
+4. Click **Load unpacked** and choose the unzipped folder (the one containing `manifest.json`).
+
+## Use
+1. Join a Google Meet. If it was already open when you installed, reload it.
+2. Turn on captions (**CC**) and set the caption language to the language being spoken.
+3. Click the Meet Scribe icon, then **Start recording**. The first time, allow the microphone.
+4. Click the icon again and **Stop and save**.
+
+Files are saved to `Downloads/MeetScribe/<date>/`: `recording.webm` and `transcript.txt`.
+
+## Limits
+- The transcript comes from Meet's captions, so it is only as accurate as they are, and empty if CC is off.
+- It records the Meet tab (including screens shared in the call), not your whole desktop.
+- Your microphone is recorded even while you are muted in Meet.
+- Opening the people panel once helps catch names of people who are not on screen.
+- Google changes Meet's page from time to time, which can break name or caption detection.
+
+Tell participants you are recording. In many places this is required by law.
