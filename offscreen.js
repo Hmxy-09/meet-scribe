@@ -1,6 +1,6 @@
-let recorder, context, streams = [], chunks = [], lastUrl;
+let recorder, context, streams = [], chunks = [], lastUrl, micGain;
 
-async function start(streamId) {
+async function start(streamId, muted) {
   if (recorder?.state === 'recording') throw new Error('Already recording');
   if (lastUrl) URL.revokeObjectURL(lastUrl);
   chunks = [];
@@ -17,7 +17,9 @@ async function start(streamId) {
     const others = context.createMediaStreamSource(tab);
     others.connect(mix);
     others.connect(context.destination); // capturing a tab mutes it, so play it back
-    context.createMediaStreamSource(mic).connect(mix);
+    micGain = context.createGain();
+    micGain.gain.value = muted ? 0 : 1;
+    context.createMediaStreamSource(mic).connect(micGain).connect(mix);
 
     const output = new MediaStream([...tab.getVideoTracks(), ...mix.stream.getAudioTracks()]);
     recorder = new MediaRecorder(output, { mimeType: 'video/webm;codecs=vp8,opus', videoBitsPerSecond: 1_500_000 });
@@ -34,6 +36,7 @@ function cleanup() {
   streams = [];
   context?.close();
   context = null;
+  micGain = null;
 }
 
 async function stop() {
@@ -50,7 +53,11 @@ async function stop() {
 
 chrome.runtime.onMessage.addListener((message, sender, reply) => {
   if (message.to !== 'offscreen') return;
-  const job = message.type === 'start' ? start(message.streamId) : stop();
+  if (message.type === 'mic') {
+    if (micGain) micGain.gain.value = message.muted ? 0 : 1;
+    return;
+  }
+  const job = message.type === 'start' ? start(message.streamId, message.muted) : stop();
   job.then((url) => reply({ ok: true, url }), (error) => reply({ ok: false, error: error.message }));
   return true;
 });
