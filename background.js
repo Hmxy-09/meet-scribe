@@ -11,12 +11,13 @@ const toTab = (tabId, message) => chrome.tabs.sendMessage(tabId, message).catch(
 
 async function start({ tabId }) {
   // Make sure the page script is listening before anything is recorded.
-  if (!(await toTab(tabId, { type: 'scribe-start' }))) {
+  const page = await toTab(tabId, { type: 'scribe-start' });
+  if (!page) {
     throw new Error('Reload the Meet tab, then try again.');
   }
   await ensureOffscreen();
   const streamId = await chrome.tabCapture.getMediaStreamId({ targetTabId: tabId });
-  const result = await chrome.runtime.sendMessage({ to: 'offscreen', type: 'start', streamId });
+  const result = await chrome.runtime.sendMessage({ to: 'offscreen', type: 'start', streamId, muted: page.muted });
   if (!result?.ok) {
     await toTab(tabId, { type: 'scribe-stop' });
     throw new Error(result?.error || 'Recorder failed to start');
