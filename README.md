@@ -19,7 +19,7 @@ Files are saved to `Downloads/MeetScribe/<date>/`: `recording.webm` and `transcr
 ## Limits
 - The transcript comes from Meet's captions, so it is only as accurate as they are, and empty if CC is off.
 - It records the Meet tab (including screens shared in the call), not your whole desktop.
-- Your microphone is recorded even while you are muted in Meet.
+- Muting in Meet also mutes you in the recording. If Meet's mute button can't be read, your mic is left out and the popup says so.
 - Opening the people panel once helps catch names of people who are not on screen.
 - Google changes Meet's page from time to time, which can break name or caption detection.
 
