@@ -28,7 +28,7 @@ A Chrome extension for Google Meet. It records the meeting tab (with your voice 
 3. Click the Meet Scribe icon, then **Start recording**. The first time, allow the microphone.
 4. Click the icon again and **Stop and save**.
 
-Files are saved to `Downloads/MeetScribe/<date>/`: `recording.webm` and `transcript.txt`.
+Each recording gets its own number, date and time. Files are saved to `Downloads/MeetScribe/<number> - <date>/`, for example `recording 1 - 2026-12-31_15-45-10.webm` and `transcript 1 - 2026-12-31_15-45-10.txt`.
 
 ## Limits
 - The transcript comes from Meet's captions, so it is only as accurate as they are, and empty if CC is off.
