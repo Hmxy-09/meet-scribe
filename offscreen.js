@@ -1,3 +1,6 @@
+// 🎥 Hi! I'm the recorder. I work out of sight, mixing your voice with everyone
+// else's and recording it together with the meeting video.
+
 let recorder, context, streams = [], chunks = [], lastUrl, micGain;
 
 async function start(streamId, muted) {
