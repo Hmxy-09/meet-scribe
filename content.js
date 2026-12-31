@@ -1,4 +1,6 @@
-// Reads participant names and live captions from the Google Meet page.
+// 👀 Hi! I watch the Google Meet page. I note who is in the meeting, collect the
+// live captions for the transcript, and notice when you mute your microphone.
+
 // Google changes Meet's page often: if names or captions stop appearing, fix the selectors here.
 (() => {
   let timer = null;
