@@ -1,3 +1,7 @@
+// 👋 Hi! I'm the coordinator. When you press Start or Stop, I get the other files
+// working together: I start the recording and save the video and transcript
+// to your Downloads folder.
+
 async function ensureOffscreen() {
   if (await chrome.offscreen.hasDocument()) return;
   await chrome.offscreen.createDocument({
