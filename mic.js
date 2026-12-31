@@ -1,3 +1,6 @@
+// 🎤 Hi! I ask Chrome for permission to use your microphone, then tell you
+// whether it worked.
+
 const status = document.getElementById('status');
 navigator.mediaDevices.getUserMedia({ audio: true }).then(
   (stream) => {
