@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Meet Scribe",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Record a Google Meet with audio, participant names and a transcript. Everything stays on your computer.",
   "minimum_chrome_version": "116",
   "permissions": ["tabCapture", "offscreen", "downloads", "storage", "unlimitedStorage"],
