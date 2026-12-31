@@ -34,7 +34,7 @@ async function start({ tabId }) {
 function stamp(ms) {
   const d = new Date(ms);
   const p = (n) => String(n).padStart(2, '0');
-  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}_${p(d.getHours())}-${p(d.getMinutes())}`;
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}_${p(d.getHours())}-${p(d.getMinutes())}-${p(d.getSeconds())}`;
 }
 
 function report(session, startedAt) {
@@ -59,16 +59,20 @@ async function stop() {
     if (!recording) return;
     await toTab(tabId, { type: 'scribe-stop' });
     const { session } = await chrome.storage.local.get('session');
-    const base = `MeetScribe/${stamp(startedAt)}`;
+    // Number each recording so a new one never has the same name as an old one.
+    const { count = 0 } = await chrome.storage.local.get('count');
+    await chrome.storage.local.set({ count: count + 1 });
+    const name = `${count + 1} - ${stamp(startedAt)}`;
+    const base = `MeetScribe/${name}`;
 
     await chrome.downloads.download({
       url: 'data:text/plain;charset=utf-8,' + encodeURIComponent(report(session, startedAt)),
-      filename: `${base}/transcript.txt`
+      filename: `${base}/transcript ${name}.txt`
     });
 
     if (await chrome.offscreen.hasDocument()) {
       const video = await chrome.runtime.sendMessage({ to: 'offscreen', type: 'stop' });
-      if (video?.url) await chrome.downloads.download({ url: video.url, filename: `${base}/recording.webm` });
+      if (video?.url) await chrome.downloads.download({ url: video.url, filename: `${base}/recording ${name}.webm` });
     }
   } finally {
     await chrome.storage.local.set({ recording: false });
