@@ -2,6 +2,20 @@
 
 A Chrome extension for Google Meet. It records the meeting tab (with your voice and everyone else's), lists who joined, and saves a transcript. Nothing is uploaded anywhere.
 
+## What each file does
+| File | What it does |
+|---|---|
+| `manifest.json` | 🪪 The ID card: tells Chrome the extension's name, what it may do and which files to use |
+| `popup.html` | 🪟 The little window that opens when you click the icon |
+| `popup.js` | 🔘 Makes the Start and Stop button work |
+| `background.js` | 👋 The coordinator: starts, stops and saves your files |
+| `content.js` | 👀 Reads names, captions and the mute button on the Meet page |
+| `offscreen.html` | 🫥 An invisible page where the recorder runs |
+| `offscreen.js` | 🎥 The recorder: video, your voice and everyone else's |
+| `mic.html` | 🎤 The page that asks for microphone permission |
+| `mic.js` | ✅ Asks Chrome for the microphone and tells you if it worked |
+| `README.md` | 📖 This guide |
+
 ## Install
 1. Click **Code > Download ZIP** above and unzip it.
 2. Open `chrome://extensions` in Chrome.
