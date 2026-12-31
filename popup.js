@@ -1,3 +1,6 @@
+// 🔘 Hi! I make the Start and Stop button work in the little window that opens
+// when you click the Meet Scribe icon.
+
 const button = document.getElementById('toggle');
 const status = document.getElementById('status');
 
